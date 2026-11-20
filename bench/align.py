@@ -64,7 +64,7 @@ def check() -> list[str]:
     for p in sorted(ALIGN.glob("*.json")):
         nid, setup, sample = p.stem.split("__")
         n, rw = load(nid), rewrite_text(nid, setup, int(sample))
-        a = json.loads(p.read_text())
+        a = json.loads(p.read_text(encoding="utf-8"))
         missing = [f.id for f in n.facts if f.id not in a]
         if missing:
             errs.append(f"{p.name}: facts not aligned: {missing}")

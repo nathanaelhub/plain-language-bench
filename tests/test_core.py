@@ -198,7 +198,7 @@ def test_judge_prompt_is_the_frozen_one():
     import json
     from plainbench import judge as J
     from plainbench.facts import ROOT
-    frozen = json.loads((ROOT / "results" / "JUDGE_FROZEN.json").read_text())
+    frozen = json.loads((ROOT / "results" / "JUDGE_FROZEN.json").read_text(encoding="utf-8"))
     assert log.phash(J.SYSTEM, J.CONFIRM, J.EFFORT) == frozen["prompt_hash"]
 
 

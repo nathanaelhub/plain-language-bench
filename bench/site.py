@@ -199,8 +199,8 @@ then frozen before any rewrite was generated. "Critical" was decided by a writte
 
 
 def main():
-    res = json.loads(sorted((ROOT / "results").glob("2*/results.json"))[-1].read_text())
-    split = json.loads((ROOT / "corpus" / "split.json").read_text())
+    res = json.loads(sorted((ROOT / "results").glob("2*/results.json"))[-1].read_text(encoding="utf-8"))
+    split = json.loads((ROOT / "corpus" / "split.json").read_text(encoding="utf-8"))
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "notices").mkdir(parents=True)

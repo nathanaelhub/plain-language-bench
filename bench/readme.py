@@ -70,12 +70,12 @@ Total cost: ${res['cost_usd']['total']:.2f} (nominal, on a Claude plan login).""
 
 
 def main():
-    res = json.loads(sorted((ROOT / "results").glob("2*/results.json"))[-1].read_text())
+    res = json.loads(sorted((ROOT / "results").glob("2*/results.json"))[-1].read_text(encoding="utf-8"))
     p = ROOT / "README.md"
-    text = p.read_text()
+    text = p.read_text(encoding="utf-8")
     block = f"{START}\n{findings(res)}\n{END}"
     text = re.sub(re.escape(START) + ".*?" + re.escape(END), lambda m: block, text, flags=re.S) if START in text else text + "\n" + block + "\n"
-    p.write_text(text)
+    p.write_text(text, encoding="utf-8")
     print("README findings updated")
 
 

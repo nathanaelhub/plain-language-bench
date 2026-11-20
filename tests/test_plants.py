@@ -13,7 +13,7 @@ BASES = sorted(p.stem for p in ALIGN.glob("*.json"))
 
 def base(stem):
     nid, setup, sample = stem.split("__")
-    return load(nid), rewrite_text(nid, setup, int(sample)), json.loads((ALIGN / f"{stem}.json").read_text())
+    return load(nid), rewrite_text(nid, setup, int(sample)), json.loads((ALIGN / f"{stem}.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("stem", BASES)
@@ -56,5 +56,5 @@ def test_every_variant_labels_its_target_and_only_excludes_what_it_must():
 def test_null_edits_change_text_but_no_label():
     for v in plants.build():
         if v.kind == "NULL":
-            al = json.loads((ALIGN / f"{v.base}__sonnet-g6__0.json").read_text())
+            al = json.loads((ALIGN / f"{v.base}__sonnet-g6__0.json").read_text(encoding="utf-8"))
             assert v.labels == {f: al[f]["status"] for f in al}

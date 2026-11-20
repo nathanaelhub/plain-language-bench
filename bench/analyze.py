@@ -120,9 +120,9 @@ def spearman(xs, ys):
 
 
 def main() -> dict:
-    split = json.loads((ROOT / "corpus" / "split.json").read_text())
-    gate = json.loads(sorted((ROOT / "results").glob("*-gate/gate-sonnet.json"))[-1].read_text())
-    tool = json.loads(sorted((ROOT / "results").glob("*-gate/tool-checker.json"))[-1].read_text())
+    split = json.loads((ROOT / "corpus" / "split.json").read_text(encoding="utf-8"))
+    gate = json.loads(sorted((ROOT / "results").glob("*-gate/gate-sonnet.json"))[-1].read_text(encoding="utf-8"))
+    tool = json.loads(sorted((ROOT / "results").glob("*-gate/tool-checker.json"))[-1].read_text(encoding="utf-8"))
     fa = gate["test"]["false_alarm"]["rate"]
     rows = [per_rewrite(r) for r in verdict_rows("sonnet")]
     test = [r for r in rows if r["notice"] not in split["dev"]]
@@ -193,8 +193,8 @@ def main() -> dict:
 
 
 def human_agreement(path: Path) -> dict:
-    sample = json.loads((ROOT / "labels" / "sample.json").read_text())
-    labels = json.loads(path.read_text())["labels"]
+    sample = json.loads((ROOT / "labels" / "sample.json").read_text(encoding="utf-8"))
+    labels = json.loads(path.read_text(encoding="utf-8"))["labels"]
     groups = defaultdict(lambda: {"agree": 0, "n": 0, "unsure": 0, "items": []})
     for it in sample["items"]:
         lab = labels[str(it["n"])]["status"]

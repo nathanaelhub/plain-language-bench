@@ -15,7 +15,7 @@ STATUSES = {"kept", "changed", "missing", "unsure"}
 
 
 def main(path: str) -> None:
-    sample = json.loads((ROOT / "labels" / "sample.json").read_text())
+    sample = json.loads((ROOT / "labels" / "sample.json").read_text(encoding="utf-8"))
     got = json.loads(open(path, encoding="utf-8").read())
     if got.get("sample") != sample["hash"]:
         sys.exit(f"this file is for sample {got.get('sample')}, the current sample is {sample['hash']}")

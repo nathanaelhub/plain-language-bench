@@ -43,7 +43,7 @@ def key(v: dict, judge: str) -> str:
 
 
 def run(judge: str, max_usd: float, split: str | None = None) -> None:
-    vs = [v for v in json.loads(plants.PLANTS.read_text()) if split is None or v["split"] == split]
+    vs = [v for v in json.loads(plants.PLANTS.read_text(encoding="utf-8")) if split is None or v["split"] == split]
     tasks = []
     for v in vs:
         n = load(v["base"])
@@ -56,7 +56,7 @@ def run(judge: str, max_usd: float, split: str | None = None) -> None:
 
 
 def score(judge: str) -> dict:
-    vs = json.loads(plants.PLANTS.read_text())
+    vs = json.loads(plants.PLANTS.read_text(encoding="utf-8"))
     done = log.done(log.read(LOG))
     out = {}
     for split in ("test", "dev"):

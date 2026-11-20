@@ -20,7 +20,7 @@ def test_fact_list_passes_the_checks(nid):
 def test_notice_is_reviewed_and_in_the_word_range(nid):
     n = load(nid)
     import json
-    data = json.loads((n.path / "facts.json").read_text())
+    data = json.loads((n.path / "facts.json").read_text(encoding="utf-8"))
     assert data["reviewed"] is True
     assert 150 <= len(n.text.split()) <= 900
 
@@ -49,7 +49,7 @@ def test_frozen_fact_lists_havent_changed():
     from pathlib import Path
 
     from plainbench.facts import ROOT, corpus_hash
-    frozen = json.loads((ROOT / "results" / "FROZEN.json").read_text())
+    frozen = json.loads((ROOT / "results" / "FROZEN.json").read_text(encoding="utf-8"))
     now = corpus_hash()
     assert set(now) == set(frozen["notices"])
     changed = [nid for nid, h in now.items() if h != frozen["notices"][nid]["hash"]]
@@ -64,7 +64,7 @@ def test_readme_findings_match_the_results():
 
     from bench import readme
     from plainbench.facts import ROOT
-    res = json.loads(sorted((ROOT / "results").glob("2*/results.json"))[-1].read_text())
-    text = (ROOT / "README.md").read_text()
+    res = json.loads(sorted((ROOT / "results").glob("2*/results.json"))[-1].read_text(encoding="utf-8"))
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
     block = re.search(re.escape(readme.START) + r"\n(.*)\n" + re.escape(readme.END), text, re.S).group(1)
     assert block == readme.findings(res)

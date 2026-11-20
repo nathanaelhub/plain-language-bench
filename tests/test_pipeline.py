@@ -80,7 +80,7 @@ def test_redact_catches_directional_and_numbered_streets():
 
 def test_clean_report_quotes_the_measured_catch_rate():
     from plainbench.facts import ROOT
-    measured = json.loads((ROOT / "results" / "2026-11-10-gate" / "tool-checker.json").read_text())["test"]["ALL"]
+    measured = json.loads((ROOT / "results" / "2026-11-10-gate" / "tool-checker.json").read_text(encoding="utf-8"))["test"]["ALL"]
     assert pipeline.CAUGHT == (measured["k"], measured["n"])
     res = pipeline.Result(rewrite="y", items=[], dropped=[], grade_before=8, grade_after=6, revised=False,
                           not_in_source=[], cost_usd=0.0)

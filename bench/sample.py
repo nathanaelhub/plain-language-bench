@@ -103,7 +103,7 @@ def draw() -> list[dict]:
         if k in by_key:
             take("claims", by_key[k])
     # attention checks: planted deletions, shown as if they were rewrites
-    vs = [v for v in json.loads(plants.PLANTS.read_text()) if v["kind"] == "DELETE" and v["split"] == "test"]
+    vs = [v for v in json.loads(plants.PLANTS.read_text(encoding="utf-8")) if v["kind"] == "DELETE" and v["split"] == "test"]
     rng.shuffle(vs)
     for v in vs[:2]:
         items.append({"group": "attention", "notice": v["base"], "setup": "planted", "sample": 0, "fact": v["target"],
@@ -188,7 +188,7 @@ def main():
     blob = json.dumps(items, sort_keys=True, ensure_ascii=False)
     h = hashlib.sha256(blob.encode()).hexdigest()[:10]
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "sample.json").write_text(json.dumps({"hash": h, "seed": SEED, "items": items}, indent=1, ensure_ascii=False) + "\n")
+    (OUT / "sample.json").write_text(json.dumps({"hash": h, "seed": SEED, "items": items}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     public = [{k: it[k] for k in ("n", "question", "answer", "source_quote", "text", "hint")} for it in items]
     page = PAGE.replace("__ITEMS__", json.dumps(public, ensure_ascii=False).replace("</", "<\\/")).replace("__HASH__", h)
     (OUT / "review.html").write_text(page, encoding="utf-8")

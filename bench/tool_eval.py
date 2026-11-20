@@ -35,7 +35,7 @@ def covers(item_quote: str, fact_quote: str, letter: str) -> bool:
 
 
 async def main_async(max_usd: float):
-    vs = json.loads(plants.PLANTS.read_text())
+    vs = json.loads(plants.PLANTS.read_text(encoding="utf-8"))
     bases = sorted({v["base"] for v in vs})
     tasks = []
     for nid in bases:

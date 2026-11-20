@@ -307,11 +307,11 @@ def null(rw, rng):
 
 
 def build(seed: int = 20261110) -> list[Variant]:
-    split = json.loads((ROOT / "corpus" / "split.json").read_text())
+    split = json.loads((ROOT / "corpus" / "split.json").read_text(encoding="utf-8"))
     out: list[Variant] = []
     for p in sorted(ALIGN.glob("*.json")):
         nid, setup, sample = p.stem.split("__")
-        n, rw, al = load(nid), rewrite_text(nid, setup, int(sample)), json.loads(p.read_text())
+        n, rw, al = load(nid), rewrite_text(nid, setup, int(sample)), json.loads(p.read_text(encoding="utf-8"))
         sp = "dev" if nid in split["dev"] else "test"
         rng = random.Random(f"{seed}/{nid}")
         out.append(Variant(f"{nid}/BASE", nid, sp, "BASE", None, rw, {f: al[f]["status"] for f in al}, "no edit"))
