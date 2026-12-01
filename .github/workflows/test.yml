@@ -2,7 +2,7 @@ name: test
 
 on:
   push:
-    paths-ignore: ["data/**"]
+    paths-ignore: ["runs/**", "_site/**"]
   pull_request:
 
 jobs:
@@ -15,4 +15,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --python ${{ matrix.python }}
-      - run: uv run pytest -q
+      - run: uv run pytest -q   # offline: committed data only, no model calls
